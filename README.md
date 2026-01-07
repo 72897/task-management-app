@@ -16,7 +16,11 @@ Short lists live in notes, chats and on paper. Tasks are forgotten because nothi
 
 - Add, edit, finish and delete tasks
 - Priority and due date, with overdue tasks marked
+- Type `Pay rent tomorrow !high` to set the day and the priority while writing
 - Search, filters and sorting
+- Tags: write `#home` in a task and filter by it
+- Move a task to the next day with one button
+- Copy the shown tasks as a Markdown checklist
 - Clear all finished tasks at once
 - Dark mode that is remembered
 

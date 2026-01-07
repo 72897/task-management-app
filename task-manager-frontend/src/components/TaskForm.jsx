@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { addTask } from "../api";
-import { PRIORITIES } from "../taskView";
+import { PRIORITIES, readQuickTask } from "../taskView";
 
 const EMPTY = { title: "", priority: "medium", dueDate: "" };
 
@@ -14,7 +14,7 @@ const TaskForm = ({ onTaskAdded }) => {
     e.preventDefault();
     if (!task.title.trim()) return;
     try {
-      await addTask(task);
+      await addTask({ ...task, ...readQuickTask(task.title) });
       setTask(EMPTY);
       setError("");
       onTaskAdded();
@@ -33,7 +33,7 @@ const TaskForm = ({ onTaskAdded }) => {
           onChange={change}
           maxLength={100}
           className="w-full bg-transparent outline-hidden p-2 text-gray-900 dark:text-white"
-          placeholder="Enter a new task..."
+          placeholder="New task, for example: Pay rent tomorrow !high"
         />
         <div className="flex flex-wrap items-center gap-2">
           <select name="priority" value={task.priority} onChange={change} aria-label="Priority" className="field">

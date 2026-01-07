@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { clearCompleted, deleteTask, fetchTasks, toggleTaskCompletion, updateTask } from "../api";
-import { CheckIcon, PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { FILTERS, PRIORITIES, dayOf, todayString, visibleTasks } from "../taskView";
+import { CalendarDaysIcon, CheckIcon, PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { FILTERS, PRIORITIES, allTags, countFilters, dayOf, nearDay, postpone, toChecklist, todayString, visibleTasks, weekText } from "../taskView";
 
 const BADGES = {
   high: "bg-red-600 text-white",
@@ -58,6 +58,24 @@ const TaskList = ({ refresh }) => {
     run(clearCompleted, (old) => old.filter((task) => !task.completed), "Could not clear finished tasks.");
   };
 
+  const [copied, setCopied] = useState("Copy as checklist");
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(toChecklist(shown));
+      setCopied("Copied");
+    } catch {
+      setCopied("Copying was not allowed");
+    }
+    setTimeout(() => setCopied("Copy as checklist"), 2000);
+  };
+
+  const handlePostpone = (task) =>
+    run(
+      () => updateTask(task._id, { title: task.title, priority: task.priority || "medium", dueDate: postpone(dayOf(task)) }),
+      replace,
+      "Could not move the task."
+    );
+
   const handleSaveEdit = async (e) => {
     e.preventDefault();
     const { _id, title, priority, dueDate } = editing;
@@ -71,6 +89,7 @@ const TaskList = ({ refresh }) => {
 
   const today = todayString();
   const shown = visibleTasks(tasks, view, today);
+  const counts = countFilters(tasks, today);
   const done = tasks.filter((task) => task.completed).length;
   const percent = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
 
@@ -84,6 +103,7 @@ const TaskList = ({ refresh }) => {
             <div className="flex justify-between mb-1">
               <span>
                 {done} of {tasks.length} done
+                {weekText(tasks, today) && `, ${weekText(tasks, today)}`}
               </span>
               {done > 0 && (
                 <button onClick={handleClear} className="underline">
@@ -114,8 +134,25 @@ const TaskList = ({ refresh }) => {
               <option value="newest">Newest</option>
               <option value="due">Due date</option>
               <option value="priority">Priority</option>
+              <option value="title">Title</option>
             </select>
           </div>
+
+          {allTags(tasks).length > 0 && (
+            <select
+              value={view.tag ?? ""}
+              onChange={(e) => setView({ ...view, tag: e.target.value })}
+              aria-label="Tag"
+              className="field mb-3"
+            >
+              <option value="">All tags</option>
+              {allTags(tasks).map((tag) => (
+                <option key={tag} value={tag}>
+                  #{tag}
+                </option>
+              ))}
+            </select>
+          )}
 
           <div className="flex flex-wrap gap-2 mb-3">
             {Object.keys(FILTERS).map((name) => (
@@ -128,11 +165,17 @@ const TaskList = ({ refresh }) => {
                     : "bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
                 }`}
               >
-                {name}
+                {name} ({counts[name]})
               </button>
             ))}
           </div>
         </>
+      )}
+
+      {shown.length > 0 && (
+        <button onClick={handleCopy} className="mb-3 text-sm underline">
+          {copied}
+        </button>
       )}
 
       {error && (
@@ -205,7 +248,7 @@ const TaskList = ({ refresh }) => {
                   {task.dueDate && (
                     <span className={FILTERS.Overdue(task, today) ? "text-red-600 dark:text-red-300 font-semibold" : ""}>
                       {FILTERS.Overdue(task, today) ? "Overdue: " : "Due "}
-                      {formatDay(dayOf(task))}
+                      {nearDay(dayOf(task), today) || formatDay(dayOf(task))}
                     </span>
                   )}
                 </div>
@@ -213,6 +256,16 @@ const TaskList = ({ refresh }) => {
             )}
 
             <div className="flex items-center space-x-2">
+              {task.dueDate && !task.completed && (
+                <button
+                  aria-label={`Move ${task.title} to the next day`}
+                  title="Move to the next day"
+                  className="bg-gray-500 hover:bg-gray-600 text-white p-2 rounded-lg transition"
+                  onClick={() => handlePostpone(task)}
+                >
+                  <CalendarDaysIcon className="w-5 h-5" />
+                </button>
+              )}
               <button
                 aria-label={`Edit ${task.title}`}
                 className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-lg transition"
