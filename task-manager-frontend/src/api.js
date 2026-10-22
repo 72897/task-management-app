@@ -22,3 +22,8 @@ export const toggleTaskCompletion = async (id) => {
   const response = await axios.put(`${API_URL}/tasks/${id}/toggle`); // Ensure this route exists in the backend
   return response.data;
 };
+
+export const updateTask = async (id, changes) => {
+  const response = await axios.put(`${API_URL}/tasks/${id}`, changes);
+  return response.data;
+};

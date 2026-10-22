@@ -1,11 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
 import { MoonIcon, SunIcon } from "@heroicons/react/solid";
 
 export default function App() {
   const [refresh, setRefresh] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("darkMode") === "true");
+
+  useEffect(() => {
+    localStorage.setItem("darkMode", darkMode);
+  }, [darkMode]);
 
   return (
     <div
@@ -19,6 +23,7 @@ export default function App() {
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Task Manager</h1>
           <button
             onClick={() => setDarkMode(!darkMode)}
+            aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
             className="p-2 rounded-full bg-gray-200 dark:bg-gray-700"
           >
             {darkMode ? (
