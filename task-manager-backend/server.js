@@ -9,6 +9,11 @@ dotenv.config();
 const app = express();
 // Middleware
 app.use(express.json());
+// Express 5 leaves req.body undefined when a request has no body
+app.use((req, res, next) => {
+  req.body ??= {};
+  next();
+});
 app.use(
   cors({
     origin: process.env.CLIENT_URL || "http://localhost:3000",

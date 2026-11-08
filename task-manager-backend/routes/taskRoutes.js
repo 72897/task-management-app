@@ -17,6 +17,16 @@ router.get("/", async (req, res) => {
   }
 });
 
+// Remove every finished task
+router.delete("/completed", async (req, res) => {
+  try {
+    const { deletedCount } = await Task.deleteMany({ completed: true });
+    res.json({ deletedCount });
+  } catch (error) {
+    res.status(statusFor(error)).json({ message: error.message });
+  }
+});
+
 // Create a new task
 router.post("/", async (req, res) => {
   try {
@@ -27,6 +37,8 @@ router.post("/", async (req, res) => {
     const task = new Task({
       title: req.body.title.trim(),
       completed: req.body.completed || false,
+      priority: req.body.priority,
+      dueDate: req.body.dueDate || null,
     });
 
     await task.save();
@@ -44,13 +56,15 @@ router.put("/:id", async (req, res) => {
     }
 
     const updates = {};
-    if (req.body.title !== undefined) updates.title = req.body.title;
-    if (req.body.completed !== undefined) updates.completed = req.body.completed;
+    for (const field of ["title", "completed", "priority", "dueDate"]) {
+      if (req.body[field] !== undefined) updates[field] = req.body[field];
+    }
+    if (updates.dueDate === "") updates.dueDate = null;
 
     const task = await Task.findByIdAndUpdate(
       req.params.id,
       { $set: updates },
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     );
 
     if (!task) {
