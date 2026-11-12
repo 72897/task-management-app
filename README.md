@@ -1,119 +1,79 @@
-# ✅ Task Manager App  
+# Task manager
 
-A simple **Task Manager** built with **React (Frontend)** and **Node.js/Express (Backend)**. This app allows users to **add, delete, and mark tasks as completed**.
+A task manager with priorities and due dates. React front end, Express API and MongoDB.
 
----
+## The problem it solves
 
-## 🌟 Features
-- 📝 **Add Tasks**  
-- ✅ **Mark Tasks as Complete** (Strike-through effect)  
-- 🛡️ **Delete Tasks**  
-- 📱 **REST API Integration**  
-- 🌙 **Dark Mode Support**  
+Short lists live in notes, chats and on paper. Tasks are forgotten because nothing shows which one is urgent and which one is already late.
 
----
+**What users run into**
 
-## 🖥️ Tech Stack
-### **Frontend:**
-- ⚡ React.js  
-- 🎨 Tailwind CSS  
-- 🔗 Axios (for API calls)  
+- A flat list hides the one task that is due today
+- Finished tasks pile up and have to be deleted one by one
+- Lists kept in one browser are missing on the next computer
 
-### **Backend:**
-- 🔵 Node.js  
-- 🚀 Express.js  
-- 📄 MongoDB (via Mongoose)  
+## Features
 
----
+- Add, edit, finish and delete tasks
+- Priority and due date, with overdue tasks marked
+- Search, filters and sorting
+- Clear all finished tasks at once
+- Dark mode that is remembered
 
-## 🚀 Live Demo  
-[🔗 View Deployment](https://your-vercel-app.vercel.app) 
+## Built with
 
----
+- React 19, Vite and Tailwind CSS 4
+- Node.js, Express 5 and Mongoose 9
+- MongoDB
+- Vitest
 
-## 💂️ Installation & Setup  
-### **1️⃣ Clone the Repository**
-```sh
-git clone https://github.com/72897/task-manager.git
-cd task-manager
-```
+## Run it locally
 
-### **2️⃣ Install Dependencies**
-#### **For Frontend:**
-```sh
-cd client
+You need Node.js 22 or newer and MongoDB.
+
+```bash
+git clone https://github.com/72897/task-management-app.git
+cd task-management-app/task-manager-backend
 npm install
-```
-
-#### **For Backend:**
-```sh
-cd server
-npm install
-```
-
-### **3️⃣ Configure Environment Variables**
-Create a `.env` file in the `server` directory and add:
-```
-PORT=5000
-MONGO_URI="mongodb+srv://<user>:<password>@<cluster>/task-manager"
-```
-
-### **4️⃣ Start the App**
-#### **Run Backend**
-```sh
-cd server
-npm start
-```
-#### **Run Frontend**
-```sh
-cd client
 npm start
 ```
 
----
+In a second terminal:
 
-## 🌐 API Endpoints  
-| Method | Endpoint       | Description               |
-|--------|--------------|---------------------------|
-| GET    | `/api/tasks` | Fetch all tasks           |
-| POST   | `/api/tasks` | Create a new task         |
-| PUT    | `/api/tasks/:id` | Toggle task completion |
-| DELETE | `/api/tasks/:id` | Delete a task           |
+```bash
+cd task-management-app/task-manager-frontend
+npm install
+npm start
+```
 
----
+Open http://localhost:3000. Tests: `npm test` in the front end.
 
-## 🚀 Deployment  
-### **Frontend → Vercel**
-1. Push frontend code to GitHub.
-2. Connect GitHub to Vercel.
-3. Deploy with default settings.
+Create `task-manager-backend/.env` before the first start.
 
-### **Backend → Render/Railway**
-1. Push backend code to GitHub.
-2. Deploy on **Render** or **Railway.app**.
-3. Use MongoDB Atlas for database.
+## Settings
 
----
+| Name | Meaning |
+| --- | --- |
+| `MONGODB_URI` | MongoDB address, for example `mongodb://localhost:27017/tasks` |
+| `PORT` | Port of the API, 5000 by default |
+| `CLIENT_URL` | Address of the front end, `http://localhost:3000` by default |
+| `REACT_APP_API_URL` | Front end only: address of the API, `http://localhost:5000/api` by default |
 
+## API
 
+| Method | Path | What it does |
+| --- | --- | --- |
+| GET | `/api/tasks` | All tasks |
+| POST | `/api/tasks` | Add a task (`title`, `priority`, `dueDate`) |
+| PUT | `/api/tasks/:id` | Change a task |
+| PUT | `/api/tasks/:id/toggle` | Finish or reopen a task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+| DELETE | `/api/tasks/completed` | Delete all finished tasks |
 
-## 🏰 Future Improvements
-- 🏛️ Add **Task Categories**
-- 🗓️ Add **Due Dates**
-- 📊 Task **Analytics Dashboard**
+## Good to know
 
----
+There are no user accounts. Everyone who can reach the API sees the same tasks.
 
-## 👨‍💻 Author
-**Kunal Singh**  
-🚀 [LinkedIn](https://www.linkedin.com/in/kunal-singh-454368289/) | 💻 [GitHub](https://github.com/72897)  
+## Author
 
----
-
-## 🐝 License  
-This project is licensed under the **MIT License**.
-
----
-
-### 🌟 If you like this project, please ⭐ it on GitHub!  
-
+Kunal Singh, [github.com/72897](https://github.com/72897)
