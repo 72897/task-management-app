@@ -10,13 +10,13 @@ export default function App() {
   return (
     <div
       className={`${
-        darkMode ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-900"
+        darkMode ? "dark bg-gray-900 text-white" : "bg-gray-100 text-gray-900"
       } min-h-screen flex items-center justify-center p-6 transition-colors`}
     >
       <div className="w-full max-w-lg bg-white dark:bg-gray-800 shadow-lg rounded-2xl p-6">
         {/* Dark Mode */}
         <div className="flex justify-between items-center mb-4">
-          <h1 className="text-2xl font-bold text-white">Task Manager</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Task Manager</h1>
           <button
             onClick={() => setDarkMode(!darkMode)}
             className="p-2 rounded-full bg-gray-200 dark:bg-gray-700"
@@ -30,7 +30,7 @@ export default function App() {
         </div>
 
         <TaskForm onTaskAdded={() => setRefresh(!refresh)} />
-        <TaskList onTaskDeleted={() => setRefresh(!refresh)} />
+        <TaskList refresh={refresh} />
       </div>
     </div>
   );

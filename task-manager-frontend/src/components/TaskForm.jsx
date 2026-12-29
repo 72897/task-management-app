@@ -3,13 +3,19 @@ import { addTask } from "../api";
 
 const TaskForm = ({ onTaskAdded }) => {
   const [title, setTitle] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim()) return;
-    await addTask({ title });
-    setTitle("");
-    onTaskAdded();
+    try {
+      await addTask({ title });
+      setTitle("");
+      setError("");
+      onTaskAdded();
+    } catch (err) {
+      setError(err.response?.data?.message || "Could not add the task");
+    }
   };
 
   return (
@@ -19,7 +25,7 @@ const TaskForm = ({ onTaskAdded }) => {
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="flex-grow bg-transparent outline-none p-2 text-white"
+          className="flex-grow bg-transparent outline-none p-2 text-gray-900 dark:text-white"
           placeholder="Enter a new task..."
         />
         <button
@@ -29,6 +35,7 @@ const TaskForm = ({ onTaskAdded }) => {
           Add
         </button>
       </div>
+      {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
     </form>
   );
 };

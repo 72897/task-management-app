@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { fetchTasks, deleteTask, toggleTaskCompletion } from "../api";
 import { TrashIcon, CheckIcon } from "@heroicons/react/outline";
 
-const TaskList = () => {
+const TaskList = ({ refresh }) => {
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {
     loadTasks();
-  }, []);
+  }, [refresh]);
 
   const loadTasks = async () => {
     try {
@@ -21,7 +21,7 @@ const TaskList = () => {
   const handleDelete = async (id) => {
     try {
       await deleteTask(id);
-      setTasks((prevTasks) => prevTasks.filter((task) => task._id !== id)); //
+      setTasks((prevTasks) => prevTasks.filter((task) => task._id !== id));
     } catch (error) {
       console.error("Error deleting task:", error);
     }
@@ -42,7 +42,7 @@ const TaskList = () => {
 
   return (
     <div>
-      <h2 className="text-lg font-semibold mb-2 text-white">Your Tasks</h2>
+      <h2 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">Your Tasks</h2>
       {tasks.length === 0 ? (
         <p className="text-gray-500 text-center">
           No tasks yet. Start adding some!
@@ -69,11 +69,10 @@ const TaskList = () => {
                 <button
                   className={`p-2 rounded-lg transition ${
                     task.completed
-                      ? "bg-gray-400 cursor-not-allowed"
+                      ? "bg-gray-400 text-white"
                       : "bg-green-500 hover:bg-green-600 text-white"
                   }`}
                   onClick={() => handleToggleComplete(task._id)}
-                  disabled={task.completed}
                 >
                   <CheckIcon className="w-5 h-5" />
                 </button>

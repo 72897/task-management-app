@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000/api";
 
 export const fetchTasks = async () => {
   const response = await axios.get(`${API_URL}/tasks`);
@@ -13,22 +13,9 @@ export const addTask = async (task) => {
 };
 
 export const deleteTask = async (id) => {
-  console.log(`Attempting to delete task with ID: ${id}`);
-
-  if (!id || id.length !== 24) {
-    console.error("Invalid Task ID format");
-    return;
-  }
-
-  try {
-    const response = await axios.delete(`${API_URL}/tasks/${id}`);
-    console.log("Delete successful:", response.data);
-  } catch (error) {
-    console.error(
-      "Error deleting task:",
-      error.response?.data || error.message
-    );
-  }
+  // Let failures reach the caller so the task is not removed from the list
+  const response = await axios.delete(`${API_URL}/tasks/${id}`);
+  return response.data;
 };
 
 export const toggleTaskCompletion = async (id) => {

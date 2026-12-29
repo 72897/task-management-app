@@ -3,13 +3,17 @@ const mongoose = require("mongoose");
 const router = express.Router();
 const Task = require("../models/Task");
 
+// Bad input is the client's fault, anything else is ours
+const statusFor = (error) =>
+  ["ValidationError", "CastError"].includes(error.name) ? 400 : 500;
+
 // Get all tasks
 router.get("/", async (req, res) => {
   try {
     const tasks = await Task.find();
     res.json(tasks);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(statusFor(error)).json({ message: error.message });
   }
 });
 
@@ -28,7 +32,7 @@ router.post("/", async (req, res) => {
     await task.save();
     res.status(201).json(task);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(statusFor(error)).json({ message: error.message });
   }
 });
 
@@ -39,9 +43,13 @@ router.put("/:id", async (req, res) => {
       return res.status(400).json({ message: "Invalid Task ID" });
     }
 
+    const updates = {};
+    if (req.body.title !== undefined) updates.title = req.body.title;
+    if (req.body.completed !== undefined) updates.completed = req.body.completed;
+
     const task = await Task.findByIdAndUpdate(
       req.params.id,
-      { $set: req.body },
+      { $set: updates },
       { new: true, runValidators: true }
     );
 
@@ -51,21 +59,24 @@ router.put("/:id", async (req, res) => {
 
     res.json(task);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(statusFor(error)).json({ message: error.message });
   }
 });
 
 // Delete a task
 router.delete("/:id", async (req, res) => {
-  console.log(`DELETE request received for Task ID: ${req.params.id}`);
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({ message: "Invalid Task ID" });
+    }
+
     const task = await Task.findByIdAndDelete(req.params.id);
     if (!task) {
       return res.status(404).json({ message: "Task not found" });
     }
     res.json({ message: "Task deleted" });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(statusFor(error)).json({ message: error.message });
   }
 });
 
@@ -85,7 +96,7 @@ router.put("/:id/toggle", async (req, res) => {
     await task.save();
     res.json(task);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(statusFor(error)).json({ message: error.message });
   }
 });
 
