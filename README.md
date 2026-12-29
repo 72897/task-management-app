@@ -31,28 +31,47 @@ Short lists live in notes, chats and on paper. Tasks are forgotten because nothi
 - MongoDB
 - Vitest
 
-## Run it locally
+## How to run it
 
-You need Node.js 22 or newer and MongoDB.
+1. Install [Node.js](https://nodejs.org) 22 or newer.
 
-```bash
-git clone https://github.com/72897/task-management-app.git
-cd task-management-app/task-manager-backend
-npm install
-npm start
-```
+2. Install the free [MongoDB Community Server](https://www.mongodb.com/try/download/community). On Windows it then runs in the background by itself.
 
-In a second terminal:
+3. On this page, click the green **Code** button, then **Download ZIP**. Extract the ZIP file.
 
-```bash
-cd task-management-app/task-manager-frontend
-npm install
-npm start
-```
+4. Open the extracted folder. On Windows, click the address bar, type `cmd` and press Enter. A black window opens in this folder.
 
-Open http://localhost:3000. Tests: `npm test` in the front end.
+5. Start the server.
 
-Create `task-manager-backend/.env` before the first start.
+   Windows:
+
+   ```bat
+   cd task-manager-backend
+   npm install
+   copy .env.example .env
+   npm start
+   ```
+
+   Linux and Mac:
+
+   ```bash
+   cd task-manager-backend
+   npm install
+   cp .env.example .env
+   npm start
+   ```
+
+6. Leave this window open. Open a second black window in the extracted folder and start the pages.
+
+   ```bash
+   cd task-manager-frontend
+   npm install
+   npm start
+   ```
+
+7. Open http://localhost:3000 in your browser.
+
+To stop the app, press Ctrl + C in both windows. Tests: `npm test` in the front end.
 
 ## Settings
 
