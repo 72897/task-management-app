@@ -55,7 +55,7 @@ npm install
 Create a `.env` file in the `server` directory and add:
 ```
 PORT=5000
-MONGO_URI="mongodb+srv://kunal2674:Kunal1234@cluster0.lsrfc.mongodb.net/task-manager"
+MONGO_URI="mongodb+srv://<user>:<password>@<cluster>/task-manager"
 ```
 
 ### **4️⃣ Start the App**
